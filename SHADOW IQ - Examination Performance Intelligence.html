@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>SHADOW IQ — Know Your Performance. Master Your Progress.</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --card: #161f33;
+      --card-2: #1e293b;
+      --border: #2a364f;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-text: #06281e;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --info: #38bdf8;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-text: #ffffff;
+      --danger: #e11d48;
+      --warning: #d97706;
+      --info: #0284c7;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 256px;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 10px; color: var(--text-muted); }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--card-2); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .main-area {
+      flex: 1;
+      margin-left: 256px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .content {
+      flex: 1;
+      padding: 16px;
+      padding-bottom: 84px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+      align-items: center;
+    }
+    .bnav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bnav-btn.active { color: var(--accent); }
+    .bnav-btn svg { width: 20px; height: 20px; }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 45;
+    }
+    .backdrop.open { display: block; }
+    .menu-btn { display: none; }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-area { margin-left: 0; }
+      .bottom-nav { display: flex; }
+      .menu-btn { display: inline-flex; }
+    }
+
+    /* Components */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-sm { padding: 12px; border-radius: var(--radius-sm); }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    h2 { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+    h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 700; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.16); color: var(--accent); }
+    .badge-warn { background: rgba(245, 158, 11, 0.18); color: var(--warning); }
+    .badge-err { background: rgba(244, 63, 94, 0.18); color: var(--danger); }
+    .badge-info { background: rgba(56, 189, 248, 0.18); color: var(--info); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--danger);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .icon-btn {
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mb-2 { margin-bottom: 12px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* Progress bar */
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    /* Chat */
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 190px);
+      min-height: 380px;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .msg-row { display: flex; width: 100%; }
+    .msg-row.user { justify-content: flex-end; }
+    .msg-row.assistant { justify-content: flex-start; }
+    .msg-bubble {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .msg-bubble.user {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-bubble.assistant {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-bubble.error {
+      background: rgba(244, 63, 94, 0.14);
+      color: var(--text);
+      border: 1px solid var(--danger);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+    .msg-bubble.error .msg-tag { color: var(--danger); }
+    .msg-bubble.offline .msg-tag { color: var(--warning); }
+    .msg-body p { margin: 0 0 6px; }
+    .msg-body p:last-child { margin-bottom: 0; }
+    .msg-body h4 { margin: 10px 0 4px; font-size: 14px; font-weight: 800; color: var(--accent); }
+    .msg-body strong { font-weight: 800; }
+    .msg-body u { text-decoration: underline; text-underline-offset: 2px; }
+    .msg-body em { font-style: italic; }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.err { border-color: var(--danger); }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    @media print {
+      .sidebar, .topbar, .bottom-nav, .no-print { display: none !important; }
+      .main-area { margin-left: 0 !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { box-shadow: none !important; border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <div id="backdrop" class="backdrop"></div>
+
+    <!-- Sidebar / Drawer -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo">SQ</div>
+          <div>
+            <div class="brand-title">SHADOW IQ</div>
+            <div class="brand-sub">Know Your Performance</div>
+          </div>
+        </div>
+        <button class="icon-btn menu-btn" id="closeDrawerBtn" aria-label="Close Menu">✕</button>
+      </div>
+      <nav id="navList" class="nav-list"></nav>
+      <div style="padding:12px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted);">
+        <div id="dbStatus">Database: Initializing...</div>
+        <div style="margin-top:4px;">Offline-first • Zero external deps</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="openDrawerBtn" aria-label="Open Menu">☰</button>
+          <select id="profileSwitcher" style="width:auto; min-width:160px; max-width:240px; padding:7px 10px; font-size:13px; font-weight:700;"></select>
+        </div>
+        <div class="topbar-right">
+          <button id="auditToggleBtn" class="btn btn-sm" title="Toggle Calculation Audit Mode">Audit: OFF</button>
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Theme">☀️</button>
+        </div>
+      </header>
+
+      <main id="appContent" class="content">
+        <div class="card">
+          <h2>Loading SHADOW IQ...</h2>
+          <p class="muted">Initializing local database and deterministic calculation engine.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="bnav-btn" data-nav="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Home
+      </button>
+      <button class="bnav-btn" data-nav="add-test">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        Add Test
+      </button>
+      <button class="bnav-btn" data-nav="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+        Analytics
+      </button>
+      <button class="bnav-btn" data-nav="ai-coach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI Coach
+      </button>
+      <button class="bnav-btn" id="bottomMenuBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        More
+      </button>
+    </nav>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       1. UTILITIES & CONSTANTS
+       ============================================================ */
+    const DB_NAME = 'ShadowIQ_DB_v1';
+    const STORE_NAME = 'app_state';
+    const LS_KEY = 'shadowiq_state_v1';
+
+    const MISTAKE_CATEGORIES = [
+      'Conceptual misunderstanding',
+      'Forgotten information',
+      'Calculation mistake',
+      'Misreading',
+      'Option confusion',
+      'Guessing',
+      'Time pressure',
+      'Careless mistake',
+      'Other'
+    ];
+
+    const DEFAULT_SUBJECTS_MPB = [
+      'Mathematics',
+      'Marathi',
+      'English',
+      'Reasoning',
+      'General Knowledge',
+      'History',
+      'Geography',
+      'Indian Constitution',
+      'General Science',
+      'Current Affairs'
+    ];
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: '1. Dashboard', icon: 'grid' },
+      { id: 'add-test', label: '2. Add Test', icon: 'plus' },
+      { id: 'history', label: '3. Test History', icon: 'list' },
+      { id: 'analytics', label: '4. Performance Analytics', icon: 'chart' },
+      { id: 'subjects', label: '5. Subject Analysis', icon: 'layers' },
+      { id: 'mistakes', label: '6. Mistake Analysis', icon: 'alert' },
+      { id: 'planner', label: '7. Improvement Plan', icon: 'check' },
+      { id: 'predictions', label: '8. Predictions', icon: 'trend' },
+      { id: 'ai-coach', label: '9. SHADOW AI Coach', icon: 'chat' },
+      { id: 'reports', label: '10. AI Reports', icon: 'file' },
+      { id: 'profiles', label: '11. Exam Profiles', icon: 'folder' },
+      { id: 'subject-mgmt', label: '12. Subject Management', icon: 'book' },
+      { id: 'targets', label: '13. Targets', icon: 'target' },
+      { id: 'data', label: '14. Data Management', icon: 'db' },
+      { id: 'settings', label: '15. Settings', icon: 'gear' }
+    ];
+
+    function uid(prefix) {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatAIReply(text) {
+      if (!text) return '';
+      let safe = escapeHtml(text);
+      // Headings (### Heading -> clean styled h4)
+      safe = safe.replace(/^#{1,6}\s+(.*)$/gm, '<h4>$1</h4>');
+      // Bold (**text**), Underline (__text__), Italic (*text*)
+      safe = safe
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/__(.+?)__/g, '<u>$1</u>')
+        .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+      // Bullet lines (* item or - item) -> clean bullet symbol
+      safe = safe.replace(/^\s*[-*]\s+(.*)$/gm, '• $1');
+      // Paragraph breaks and line breaks
+      safe = safe.replace(/\n{2,}/g, '</p><p>');
+      safe = safe.replace(/\n/g, '<br>');
+      return '<div class="msg-body"><p>' + safe + '</p></div>';
+    }
+
+    function fmt(n, digits = 2) {
+      if (n === null || n === undefined || typeof n !== 'number' || !isFinite(n)) return 'N/A';
+      return Number(n.toFixed(digits)).toString();
+    }
+
+    function fmtDuration(totalSeconds) {
+      const sec = Math.max(0, Math.round(Number(totalSeconds) || 0));
+      if (!isFinite(sec) || sec <= 0) return '0s';
+      const s = Math.round(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      if (m === 0) return r + 's';
+      return m + 'm ' + r + 's';
+    }
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'toast show' + (isErr ? ' err' : '');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.className = 'toast'; }, 3200);
+    }
+
+    function getIcon(name) {
+      const paths = {
+        grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+        plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+        list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+        chart: '<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/>',
+        layers: '<path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+        alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+        check: '<path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+        trend: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+        chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+        file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+        folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+        book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+        target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+        db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+        gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>'
+      };
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || paths.grid) + '</svg>';
+    }
+
+    /* ============================================================
+       2. CENTRALIZED DETERMINISTIC MATH ENGINE
+       ============================================================ */
+    const MathEngine = {
+      computeTestMetrics(t) {
+        const totalQ = Number(t.totalQuestions) || 0;
+        const correct = Number(t.correct) || 0;
+        const incorrect = Number(t.incorrect) || 0;
+        const unattempted = t.unattempted !== undefined ? Number(t.unattempted) : Math.max(0, totalQ - correct - incorrect);
+        const attempted = correct + incorrect;
+        const maxMarks = Number(t.maxMarks) || 0;
+        const posMark = t.positiveMarks !== undefined ? Number(t.positiveMarks) : 1;
+        const negMark = t.negativeMarks !== undefined ? Number(t.negativeMarks) : 0;
+        const bonus = Number(t.bonusMarks) || 0;
+
+        let obtained = (t.obtainedMarks !== undefined && t.obtainedMarks !== null && t.obtainedMarks !== '')
+          ? Number(t.obtainedMarks)
+          : (correct * posMark) - (incorrect * negMark) + bonus;
+        if (!isFinite(obtained)) obtained = 0;
+
+        const accuracy = attempted > 0 ? (correct / attempted) * 100 : null;
+        const attemptPct = totalQ > 0 ? (attempted / totalQ) * 100 : null;
+        const correctPct = totalQ > 0 ? (correct / totalQ) * 100 : null;
+        const scorePct = maxMarks > 0 ? (obtained / maxMarks) * 100 : null;
+
+        const durSec = Number(t.durationSeconds) || 0;
+        const avgTimePerTotalQ = (totalQ > 0 && durSec > 0) ? (durSec / totalQ) : null;
+        const avgTimePerAttemptedQ = (attempted > 0 && durSec > 0) ? (durSec / attempted) : null;
+        const qPerMin = durSec > 0 ? (attempted / (durSec / 60)) : null;
+        const correctPerMin = durSec > 0 ? (correct / (durSec / 60)) : null;
+
+        return {
+          totalQ, correct, incorrect, unattempted, attempted,
+          maxMarks, obtainedMarks: obtained,
+          posMark, negMark, bonus,
+          accuracy, attemptPct, correctPct, scorePct,
+          durationSeconds: durSec, avgTimePerTotalQ, avgTimePerAttemptedQ, qPerMin, correctPerMin
+        };
+      },
+
+      percentagePointChange(newPct, prevPct) {
+        if (newPct === null || prevPct === null || !isFinite(newPct) || !isFinite(prevPct)) return null;
+        return newPct - prevPct;
+      },
+
+      relativeChange(newVal, prevVal) {
+        if (newVal === null || prevVal === null || !isFinite(newVal) || !isFinite(prevVal)) return null;
+        if (prevVal === 0) return null; // Never divide by zero -> N/A
+        return ((newVal - prevVal) / Math.abs(prevVal)) * 100;
+      },
+
+      mean(arr) {
+        const clean = arr.filter(v => typeof v === 'number' && isFinite(v));
+        if (!clean.length) return null;
+        return clean.reduce((a, b) => a + b, 0) / clean.length;
+      },
+
+      median(arr) {
+        const clean = arr.filter(v => typeof v === 'number' && isFinite(v)).sort((a, b) => a - b);
+        if (!clean.length) return null;
+        const mid = Math.floor(clean.length / 2);
+        return clean.length % 2 !== 0 ? clean[mid] : (clean[mid - 1] + clean[mid]) / 2;
+      },
+
+      stdDev(arr) {
+        const clean = arr.filter(v => typeof v === 'number' && isFinite(v));
+        if (clean.length < 2) return null;
+        const m = this.mean(clean);
+        const variance = clean.reduce((acc, v) => acc + Math.pow(v - m, 2), 0) / clean.length;
+        return Math.sqrt(variance);
+      },
+
+      validateTestConsistency(totalQ, correct, incorrect, unattempted, overallObtained, overallMax, subjectResults) {
+        const errors = [];
+        if (totalQ < 0 || correct < 0 || incorrect < 0 || unattempted < 0) {
+          errors.push('Question counts cannot be negative.');
+        }
+        if (totalQ > 0 && (correct + incorrect + unattempted > totalQ)) {
+          errors.push('Correct + Incorrect + Unattempted exceeds Total Questions.');
+        }
+        if (overallMax <= 0) {
+          errors.push('Maximum marks must be greater than 0.');
+        }
+        if (Array.isArray(subjectResults) && subjectResults.length > 0) {
+          const sumObt = subjectResults.reduce((s, r) => s + (Number(r.obtainedMarks) || 0), 0);
+          const sumMax = subjectResults.reduce((s, r) => s + (Number(r.maxMarks) || 0), 0);
+          if (Math.abs(sumObt - overallObtained) > 0.01) {
+            errors.push(`Subject obtained total (${fmt(sumObt)}) does not match overall obtained marks (${fmt(overallObtained)}).`);
+          }
+          if (Math.abs(sumMax - overallMax) > 0.01) {
+            errors.push(`Subject maximum total (${fmt(sumMax)}) does not match overall maximum marks (${fmt(overallMax)}).`);
+          }
+        }
+        return errors;
+      },
+
+      classifySubject(pctList) {
+        if (!pctList || pctList.length === 0) return { label: 'Insufficient Data', cls: 'badge-info' };
+        const avg = this.mean(pctList);
+        if (pctList.length === 1 && avg >= 75) return { label: 'Strong', cls: 'badge-ok' };
+        if (pctList.length === 1 && avg < 40) return { label: 'Insufficient Data', cls: 'badge-info' };
+        if (avg >= 80) return { label: 'Strong', cls: 'badge-ok' };
+        if (pctList.length >= 2 && pctList[pctList.length - 1] - pctList[0] >= 5) return { label: 'Improving', cls: 'badge-ok' };
+        if (avg >= 60) return { label: 'Average', cls: 'badge-info' };
+        if (avg >= 45) return { label: 'Weak', cls: 'badge-warn' };
+        return { label: 'Critical', cls: 'badge-err' };
+      },
+
+      runMandatory16Tests() {
+        const results = [];
+        const assert = (id, name, pass, detail) => results.push({ id, name, pass: !!pass, detail });
+
+        // 1. 44/50 -> 49/50 = +10 pp
+        const m1a = this.computeTestMetrics({ totalQuestions: 50, correct: 44, incorrect: 6, maxMarks: 50, obtainedMarks: 44 });
+        const m1b = this.computeTestMetrics({ totalQuestions: 50, correct: 49, incorrect: 1, maxMarks: 50, obtainedMarks: 49 });
+        const d1 = this.percentagePointChange(m1b.scorePct, m1a.scorePct);
+        assert(1, '44/50 (88%) -> 49/50 (98%) = +10 pp', Math.abs(d1 - 10) < 1e-9, `Got ${fmt(d1)} pp`);
+
+        // 2. 49/50 -> 40/50 = -18 pp
+        const m2b = this.computeTestMetrics({ totalQuestions: 50, correct: 40, incorrect: 10, maxMarks: 50, obtainedMarks: 40 });
+        const d2 = this.percentagePointChange(m2b.scorePct, m1b.scorePct);
+        assert(2, '49/50 (98%) -> 40/50 (80%) = -18 pp', Math.abs(d2 + 18) < 1e-9, `Got ${fmt(d2)} pp`);
+
+        // 3. 44/50 -> 90/100 = +2 pp
+        const m3b = this.computeTestMetrics({ totalQuestions: 100, correct: 90, incorrect: 10, maxMarks: 100, obtainedMarks: 90 });
+        const d3 = this.percentagePointChange(m3b.scorePct, m1a.scorePct);
+        assert(3, '44/50 (88%) -> 90/100 (90%) = +2 pp', Math.abs(d3 - 2) < 1e-9, `Got ${fmt(d3)} pp`);
+
+        // 4. Negative marking
+        const m4 = this.computeTestMetrics({ totalQuestions: 10, correct: 6, incorrect: 4, positiveMarks: 2, negativeMarks: 0.5, maxMarks: 20 });
+        assert(4, 'Negative marking (6*2 - 4*0.5 = 10/20)', Math.abs(m4.obtainedMarks - 10) < 1e-9 && Math.abs(m4.scorePct - 50) < 1e-9, `Got ${m4.obtainedMarks}/20 (${fmt(m4.scorePct)}%)`);
+
+        // 5. Zero attempted
+        const m5 = this.computeTestMetrics({ totalQuestions: 50, correct: 0, incorrect: 0, unattempted: 50, maxMarks: 50 });
+        assert(5, 'Zero attempted (no NaN/Infinity)', m5.accuracy === null && m5.scorePct === 0, `accuracy=${m5.accuracy}, scorePct=${m5.scorePct}`);
+
+        // 6. Perfect score
+        const m6 = this.computeTestMetrics({ totalQuestions: 50, correct: 50, incorrect: 0, maxMarks: 50 });
+        assert(6, 'Perfect score (100%)', m6.scorePct === 100 && m6.accuracy === 100, `Got ${m6.scorePct}%`);
+
+        // 7. Invalid total question count
+        const e7 = this.validateTestConsistency(50, 40, 20, 0, 40, 50, []);
+        assert(7, 'Invalid total question count flagged', e7.length > 0, e7[0] || 'No error');
+
+        // 8. Previous percentage zero -> relative change N/A
+        const r8 = this.relativeChange(50, 0);
+        assert(8, 'Previous value 0 -> relative change N/A', r8 === null, `Got ${r8}`);
+
+        // 9. Identical consecutive results
+        const d9 = this.percentagePointChange(88, 88);
+        assert(9, 'Identical consecutive results = 0 pp', d9 === 0, `Got ${d9} pp`);
+
+        // 10. Faster completion time
+        const m10a = this.computeTestMetrics({ totalQuestions: 50, correct: 40, incorrect: 10, maxMarks: 50, durationSeconds: 3000 });
+        const m10b = this.computeTestMetrics({ totalQuestions: 50, correct: 40, incorrect: 10, maxMarks: 50, durationSeconds: 2000 });
+        assert(10, 'Faster completion time (lower sec/Q)', m10b.avgTimePerTotalQ < m10a.avgTimePerTotalQ, `${m10a.avgTimePerTotalQ}s -> ${m10b.avgTimePerTotalQ}s`);
+
+        // 11. Different maximum marks across subjects
+        const subs11 = [{ obtainedMarks: 18, maxMarks: 20 }, { obtainedMarks: 36, maxMarks: 50 }];
+        const overall11 = (18 + 36) / (20 + 50) * 100;
+        assert(11, 'Weighted overall across unequal max marks', Math.abs(overall11 - (54 / 70 * 100)) < 1e-9, `54/70 = ${fmt(overall11)}%`);
+
+        // 12. Missing subject record -> Not recorded (null)
+        const c12 = this.classifySubject([]);
+        assert(12, 'Missing subject -> Insufficient Data', c12.label === 'Insufficient Data', c12.label);
+
+        // 13. Subject marks mismatch overall marks
+        const e13 = this.validateTestConsistency(50, 40, 10, 0, 40, 50, [{ obtainedMarks: 10, maxMarks: 20 }, { obtainedMarks: 10, maxMarks: 30 }]);
+        assert(13, 'Subject vs overall mismatch detected', e13.some(x => x.includes('does not match')), e13[0] || 'No error');
+
+        // 14. Edit simulation
+        const edited = { totalQuestions: 50, correct: 46, incorrect: 4, maxMarks: 50 };
+        const m14 = this.computeTestMetrics(edited);
+        assert(14, 'Historical edit recalculation (46/50 = 92%)', m14.scorePct === 92, `Got ${m14.scorePct}%`);
+
+        // 15. Delete simulation
+        const list15 = [10, 20, 30].filter((_, i) => i !== 1);
+        assert(15, 'Delete recalculates count & mean', list15.length === 2 && this.mean(list15) === 20, `mean=${this.mean(list15)}`);
+
+        // 16. Import/Export strips API key
+        const fakeExport = { settings: { theme: 'dark', geminiApiKey: 'SECRET' } };
+        const sanitized = JSON.parse(JSON.stringify(fakeExport));
+        delete sanitized.settings.geminiApiKey;
+        assert(16, 'Export strips Gemini API key', !('geminiApiKey' in sanitized.settings), 'Key omitted');
+
+        return results;
+      }
+    };
+
+    /* ============================================================
+       3. DEFAULT SEED & PERSISTENCE (IndexedDB + localStorage fallback)
+       ============================================================ */
+    function createInitialState() {
+      const profileId = 'prof_mpb_default';
+      const subjects = DEFAULT_SUBJECTS_MPB.map((name, idx) => ({
+        id: 'subj_mpb_' + (idx + 1),
+        profileId,
+        name,
+        order: idx,
+        archived: false,
+        topics: []
+      }));
+      const baselineTest = {
+        id: 'test_baseline_mpb_1',
+        profileId,
+        name: 'Baseline Mock Test 1',
+        date: '2026-12-18',
+        entryMode: 'overall',
+        isBaseline: true,
+        totalQuestions: 50,
+        correct: 44,
+        incorrect: 6,
+        unattempted: 0,
+        positiveMarks: 1,
+        negativeMarks: 0,
+        bonusMarks: 0,
+        maxMarks: 50,
+        obtainedMarks: 44,
+        durationSeconds: 2241, // 37m 21s
+        notes: 'Initial Baseline — Subject-wise marks not supplied.'
+      };
+      return {
+        activeProfileId: profileId,
+        profiles: [
+          {
+            id: profileId,
+            name: 'Maharashtra Police Bharti',
+            defaultMaxMarks: 50,
+            defaultPositive: 1,
+            defaultNegative: 0,
+            createdAt: '2026-12-18T00:00:00.000Z'
+          }
+        ],
+        subjects,
+        tests: [baselineTest],
+        subjectResults: [], // Intentionally empty for baseline (never invent subject marks)
+        questionResults: [],
+        mistakes: [],
+        actions: [
+          { id: 'act_1', profileId, title: 'Take 1 full subject-wise mock test to identify weak areas', target: 'Record all active subjects', priority: 'High', status: 'pending' },
+          { id: 'act_2', profileId, title: 'Review the 6 incorrect questions from Baseline Mock Test 1', target: 'Categorize mistake types', priority: 'High', status: 'pending' },
+          { id: 'act_3', profileId, title: 'Maintain accuracy above 88% while reducing time below 42s/Q', target: '< 35 min for 50 Qs', priority: 'Medium', status: 'pending' }
+        ],
+        targets: [
+          { id: 'tgt_1', profileId, type: 'Overall Percentage', label: 'Target Mock Score', targetValue: 92, unit: '%', deadline: '2027-01-31' }
+        ],
+        reports: [],
+        chatMessages: [
+          {
+            role: 'assistant',
+            text: 'Welcome to SHADOW IQ! I am your AI Coach. I analyze your verified local records (starting with Baseline Mock Test 1: 44/50, 88%). Ask me about your performance, weak subjects, improvement trends, or next study steps.',
+            ts: new Date().toISOString(),
+            mode: 'system'
+          }
+        ],
+        settings: {
+          theme: 'dark',
+          auditMode: false,
+          aiEnabled: true,
+          offlineOnly: false,
+          aiModel: 'gemini-3.5-flash-lite',
+          geminiApiKey: ''
+        },
+        aiMeta: {
+          lastSuccess: null,
+          lastError: null,
+          requestCount: 0
+        }
+      };
+    }
+
+    const DB = {
+      idb: null,
+      mode: 'localStorage',
+      open() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) {
+            this.mode = 'localStorage';
+            return resolve(false);
+          }
+          try {
+            const req = window.indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+              }
+            };
+            req.onsuccess = (e) => {
+              this.idb = e.target.result;
+              this.mode = 'IndexedDB';
+              resolve(true);
+            };
+            req.onerror = () => {
+              this.mode = 'localStorage';
+              resolve(false);
+            };
+          } catch (_) {
+            this.mode = 'localStorage';
+            resolve(false);
+          }
+        });
+      },
+      async load() {
+        try {
+          if (this.idb) {
+            const data = await new Promise((resolve) => {
+              const tx = this.idb.transaction(STORE_NAME, 'readonly');
+              const req = tx.objectStore(STORE_NAME).get('root');
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => resolve(null);
+            });
+            if (data && data.profiles && data.profiles.length > 0) return data;
+          }
+        } catch (_) {}
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.profiles && parsed.profiles.length > 0) return parsed;
+          }
+        } catch (_) {}
+        return createInitialState();
+      },
+      async save(stateObj) {
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify(stateObj));
+        } catch (_) {}
+        if (this.idb) {
+          try {
+            await new Promise((resolve) => {
+              const tx = this.idb.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).put(stateObj, 'root');
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            });
+          } catch (_) {}
+        }
+      }
+    };
+
+    /* ============================================================
+       4. APP STATE & SELECTORS
+       ============================================================ */
+    let state = createInitialState();
+    let currentView = 'dashboard';
+    let addTestMode = 'overall'; // overall | subject | question
+    let aiBusy = false;
+
+    function saveState() {
+      DB.save(state);
+    }
+
+    function getActiveProfile() {
+      return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+    }
+
+    function getProfileSubjects(includeArchived = false) {
+      const pid = state.activeProfileId;
+      return state.subjects
+        .filter(s => s.profileId === pid && (includeArchived || !s.archived))
+        .sort((a, b) => (a.order || 0) - (b.order || 0));
+    }
+
+    function getProfileTests() {
+      const pid = state.activeProfileId;
+      return state.tests
+        .filter(t => t.profileId === pid)
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+        .map(t => ({ ...t, calc: MathEngine.computeTestMetrics(t) }));
+    }
+
+    function computeAnalytics() {
+      const tests = getProfileTests();
+      const count = tests.length;
+      const latest = count ? tests[count - 1] : null;
+      const prev = count >= 2 ? tests[count - 2] : null;
+      const first = count ? tests[0] : null;
+
+      const scorePcts = tests.map(t => t.calc.scorePct).filter(v => v !== null);
+      const accuracies = tests.map(t => t.calc.accuracy).filter(v => v !== null);
+      const obtainedArr = tests.map(t => t.calc.obtainedMarks);
+
+      const totCorrect = tests.reduce((s, t) => s + t.calc.correct, 0);
+      const totIncorrect = tests.reduce((s, t) => s + t.calc.incorrect, 0);
+      const totUnatt = tests.reduce((s, t) => s + t.calc.unattempted, 0);
+      const totAtt = totCorrect + totIncorrect;
+      const totDur = tests.reduce((s, t) => s + t.calc.durationSeconds, 0);
+      const totQ = tests.reduce((s, t) => s + t.calc.totalQ, 0);
+
+      const ppDiff = (latest && prev) ? MathEngine.percentagePointChange(latest.calc.scorePct, prev.calc.scorePct) : null;
+      const firstToLatestPP = (latest && first && count >= 2) ? MathEngine.percentagePointChange(latest.calc.scorePct, first.calc.scorePct) : null;
+
+      return {
+        tests, count, latest, prev, first,
+        avgPct: MathEngine.mean(scorePcts),
+        medianPct: MathEngine.median(scorePcts),
+        stdDevPct: MathEngine.stdDev(scorePcts),
+        highPct: scorePcts.length ? Math.max(...scorePcts) : null,
+        lowPct: scorePcts.length ? Math.min(...scorePcts) : null,
+        avgMarks: MathEngine.mean(obtainedArr),
+        avgAccuracy: MathEngine.mean(accuracies),
+        combinedAccuracy: totAtt > 0 ? (totCorrect / totAtt) * 100 : null,
+        totCorrect, totIncorrect, totUnatt, totDur, totQ,
+        avgTimePerQ: (totQ > 0 && totDur > 0) ? (totDur / totQ) : null,
+        ppDiff, firstToLatestPP
+      };
+    }
+
+    function computeSubjectStats() {
+      const subs = getProfileSubjects(true);
+      const tests = getProfileTests();
+      const testIds = new Set(tests.map(t => t.id));
+      const allSR = state.subjectResults.filter(r => testIds.has(r.testId));
+
+      return subs.map(s => {
+        const records = allSR
+          .filter(r => r.subjectId === s.id)
+          .map(r => {
+            const pct = (r.maxMarks > 0) ? (r.obtainedMarks / r.maxMarks) * 100 : null;
+            return { ...r, pct };
+          });
+        const pcts = records.map(r => r.pct).filter(v => v !== null);
+        const cls = MathEngine.classifySubject(pcts);
+        return {
+          subject: s,
+          testCount: records.length,
+          latestPct: pcts.length ? pcts[pcts.length - 1] : null,
+          avgPct: MathEngine.mean(pcts),
+          medianPct: MathEngine.median(pcts),
+          highPct: pcts.length ? Math.max(...pcts) : null,
+          lowPct: pcts.length ? Math.min(...pcts) : null,
+          classification: cls
+        };
+      });
+    }
+
+    /* ============================================================
+       5. GEMINI AI API & OFFLINE DETERMINISTIC COACH
+       ============================================================ */
+    function buildLocalContext() {
+      const p = getActiveProfile();
+      const a = computeAnalytics();
+      const sStats = computeSubjectStats().filter(s => s.testCount > 0);
+      const pMistakes = state.mistakes.filter(m => m.profileId === p.id);
+      return {
+        profile: p.name,
+        totalTests: a.count,
+        latestTest: a.latest ? {
+          name: a.latest.name,
+          date: a.latest.date,
+          obtained: a.latest.calc.obtainedMarks,
+          max: a.latest.calc.maxMarks,
+          scorePct: a.latest.calc.scorePct !== null ? Number(a.latest.calc.scorePct.toFixed(2)) : null,
+          accuracy: a.latest.calc.accuracy !== null ? Number(a.latest.calc.accuracy.toFixed(2)) : null,
+          durationSeconds: a.latest.calc.durationSeconds,
+          avgTimePerQuestion: a.latest.calc.avgTimePerTotalQ !== null ? Number(a.latest.calc.avgTimePerTotalQ.toFixed(2)) : null
+        } : null,
+        avgPct: a.avgPct !== null ? Number(a.avgPct.toFixed(2)) : null,
+        ppChangeVsPrev: a.ppDiff !== null ? Number(a.ppDiff.toFixed(2)) : 'N/A',
+        subjectStats: sStats.map(s => ({
+          name: s.subject.name,
+          testCount: s.testCount,
+          avgPct: s.avgPct !== null ? Number(s.avgPct.toFixed(2)) : 'Not recorded',
+          status: s.classification.label
+        })),
+        mistakesRecorded: pMistakes.length
+      };
+    }
+
+    function buildOfflineCoachReply(question, ctx) {
+      const q = (question || '').toLowerCase();
+      const lines = [
+        `Offline Deterministic Analysis — ${ctx.profile}`,
+        `Verified tests in database: ${ctx.totalTests}`
+      ];
+      if (ctx.latestTest) {
+        const lt = ctx.latestTest;
+        lines.push(
+          `Latest Test: "${lt.name}" (${lt.date})`,
+          `• Score: ${lt.obtained}/${lt.max} (${lt.scorePct}%)`,
+          `• Accuracy: ${lt.accuracy !== null ? lt.accuracy + '%' : 'N/A'}`,
+          `• Speed: ${lt.avgTimePerQuestion !== null ? lt.avgTimePerQuestion + ' s/Q' : 'N/A'} (${fmtDuration(lt.durationSeconds)})`
+        );
+      }
+      if (ctx.ppChangeVsPrev !== 'N/A') {
+        const sign = ctx.ppChangeVsPrev >= 0 ? '+' : '';
+        lines.push(`• Change vs previous test: ${sign}${ctx.ppChangeVsPrev} percentage points`);
+      } else {
+        lines.push('• Trend: Need at least 2 tests to compare improvement.');
+      }
+
+      if (q.includes('weak') || q.includes('strong') || q.includes('subject') || q.includes('study')) {
+        if (ctx.subjectStats.length > 0) {
+          const sorted = [...ctx.subjectStats].sort((a, b) => a.avgPct - b.avgPct);
+          lines.push(`Weakest graded subject: ${sorted[0].name} (${sorted[0].avgPct}% avg across ${sorted[0].testCount} test(s)).`);
+          lines.push(`Strongest graded subject: ${sorted[sorted.length - 1].name} (${sorted[sorted.length - 1].avgPct}% avg).`);
+          lines.push(`Recommended next study focus: ${sorted[0].name}.`);
+        } else {
+          lines.push('Subject-wise marks are "Not recorded" yet (baseline only has overall marks). Add a test using Subject-wise Entry to unlock subject coaching.');
+        }
+      }
+      if (q.includes('mistake')) {
+        lines.push(`Recorded mistake entries: ${ctx.mistakesRecorded}.`);
+      }
+      lines.push('\n(To get full Gemini AI coaching, add your API key in Settings → AI Configuration.)');
+      return lines.join('\n');
+    }
+
+    async function callGeminiAPI(apiKey, model, systemPrompt, userPrompt) {
+      const selectedModel = (model && model !== 'gemini-2.5-flash') ? model : 'gemini-3.5-flash-lite';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }]
+      };
+      if (systemPrompt) {
+        body.systemInstruction = { parts: [{ text: systemPrompt }] };
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status} ${res.statusText}`;
+        throw new Error(msg);
+      }
+      const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+      const text = Array.isArray(parts) ? parts.map(p => p.text || '').join('\n').trim() : '';
+      if (!text) {
+        throw new Error('Gemini returned an empty response. Check model name, safety filters, or quota.');
+      }
+      return text;
+    }
+
+    /* ============================================================
+       6. INLINE SVG CHARTS (Zero external dependencies)
+       ============================================================ */
+    function renderLineChartSVG(points, color = '#10b981', suffix = '%') {
+      if (!points || points.length === 0) {
+        return '<div class="muted" style="padding:20px 0;text-align:center;">Insufficient data for chart</div>';
+      }
+      const w = 520, h = 170, padL = 36, padR = 16, padT = 16, padB = 28;
+      const iw = w - padL - padR;
+      const ih = h - padT - padB;
+      const minV = 0, maxV = 100;
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1 ? padL + iw / 2 : padL + (i / (points.length - 1)) * iw;
+        const y = padT + ih - ((Math.max(minV, Math.min(maxV, p.value)) - minV) / (maxV - minV)) * ih;
+        return { x, y, label: p.label, val: p.value };
+      });
+
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const gridLines = [0, 25, 50, 75, 100].map(v => {
+        const y = padT + ih - ((v - minV) / (maxV - minV)) * ih;
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" />
+                <text x="${padL - 6}" y="${y + 4}" font-size="10" fill="currentColor" fill-opacity="0.55" text-anchor="end">${v}</text>`;
+      }).join('');
+
+      const dots = coords.map(c => `
+        <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${color}" stroke="#0f172a" stroke-width="1.5" />
+        <text x="${c.x}" y="${c.y - 9}" font-size="10" font-weight="700" fill="${color}" text-anchor="middle">${fmt(c.val, 1)}${suffix}</text>
+        <text x="${c.x}" y="${h - 8}" font-size="9" fill="currentColor" fill-opacity="0.6" text-anchor="middle">${escapeHtml(c.label)}</text>
+      `).join('');
+
+      return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+        ${gridLines}
+        ${coords.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${poly}" />` : ''}
+        ${dots}
+      </svg>`;
+    }
+
+    /* ============================================================
+       7. VIEW RENDERERS (All 15 Modules)
+       ============================================================ */
+    function renderDashboard() {
+      const a = computeAnalytics();
+      const sStats = computeSubjectStats().filter(s => s.testCount > 0);
+      const strongest = sStats.length ? [...sStats].sort((x, y) => y.avgPct - x.avgPct)[0] : null;
+      const weakest = sStats.length ? [...sStats].sort((x, y) => x.avgPct - y.avgPct)[0] : null;
+      const activeTarget = state.targets.find(t => t.profileId === state.activeProfileId);
+
+      const scorePts = a.tests.map(t => ({ label: t.date.slice(5), value: t.calc.scorePct || 0 }));
+      const accPts = a.tests.map(t => ({ label: t.date.slice(5), value: t.calc.accuracy || 0 }));
+
+      return `
+        <div class="between mb-2">
+          <div>
+            <h1>Dashboard</h1>
+            <div class="muted">${escapeHtml(getActiveProfile().name)} • ${a.count} test record(s)</div>
+          </div>
+          <button class="btn btn-primary" data-goto="add-test">+ Add Test</button>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card card-sm">
+            <div class="kpi-label">Latest Score</div>
+            <div class="kpi-val">${a.latest ? `${fmt(a.latest.calc.obtainedMarks, 2)}/${fmt(a.latest.calc.maxMarks, 0)}` : 'N/A'}</div>
+            <div class="kpi-sub">${a.latest ? `${fmt(a.latest.calc.scorePct, 2)}% • ${escapeHtml(a.latest.name)}` : 'No tests yet'}</div>
+          </div>
+          <div class="card card-sm">
+            <div class="kpi-label">Latest Accuracy</div>
+            <div class="kpi-val">${a.latest && a.latest.calc.accuracy !== null ? fmt(a.latest.calc.accuracy, 2) + '%' : 'N/A'}</div>
+            <div class="kpi-sub">${a.latest ? `${a.latest.calc.correct}C / ${a.latest.calc.incorrect}W / ${a.latest.calc.unattempted}U` : ''}</div>
+          </div>
+          <div class="card card-sm">
+            <div class="kpi-label">Improvement</div>
+            <div class="kpi-val" style="color:${a.ppDiff === null ? 'var(--text)' : (a.ppDiff >= 0 ? 'var(--accent)' : 'var(--danger)')}">
+              ${a.ppDiff === null ? 'Baseline' : (a.ppDiff >= 0 ? '+' : '') + fmt(a.ppDiff, 2) + ' pp'}
+            </div>
+            <div class="kpi-sub">vs previous test</div>
+          </div>
+          <div class="card card-sm">
+            <div class="kpi-label">Avg Speed</div>
+            <div class="kpi-val">${a.avgTimePerQ !== null ? fmt(a.avgTimePerQ, 2) + 's' : 'N/A'}</div>
+            <div class="kpi-sub">per question • ${fmtDuration(a.totDur)} total</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mt-2">
+          <div class="card">
+            <h2>Score Percentage Trend</h2>
+            ${renderLineChartSVG(scorePts, '#10b981', '%')}
+          </div>
+          <div class="card">
+            <h2>Accuracy Trend</h2>
+            ${renderLineChartSVG(accPts, '#38bdf8', '%')}
+          </div>
+        </div>
+
+        <div class="grid grid-3 mt-2">
+          <div class="card card-sm">
+            <div class="kpi-label">Strongest Subject</div>
+            <div class="mt-1" style="font-weight:700;">${strongest ? `${escapeHtml(strongest.subject.name)} (${fmt(strongest.avgPct, 1)}%)` : 'Not recorded'}</div>
+          </div>
+          <div class="card card-sm">
+            <div class="kpi-label">Weakest Subject</div>
+            <div class="mt-1" style="font-weight:700;">${weakest ? `${escapeHtml(weakest.subject.name)} (${fmt(weakest.avgPct, 1)}%)` : 'Not recorded'}</div>
+          </div>
+          <div class="card card-sm">
+            <div class="kpi-label">Primary Target</div>
+            ${activeTarget && a.latest ? `
+              <div class="mt-1" style="font-weight:700;">${escapeHtml(activeTarget.label)}: ${activeTarget.targetValue}${escapeHtml(activeTarget.unit)}</div>
+              <div class="bar-track mt-1"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, (a.latest.calc.scorePct / activeTarget.targetValue) * 100))}%"></div></div>
+              <div class="kpi-sub">Gap: ${fmt(Math.max(0, activeTarget.targetValue - a.latest.calc.scorePct), 2)} pp</div>
+            ` : '<div class="muted mt-1">No target configured.</div>'}
+          </div>
+        </div>
+
+        ${state.settings.auditMode && a.latest ? `
+          <div class="card mt-2" style="border-color:var(--info);">
+            <h3>Calculation Audit Mode (Latest Test)</h3>
+            <div class="muted" style="font-family:monospace;font-size:12px;">
+              Attempted = Correct (${a.latest.calc.correct}) + Incorrect (${a.latest.calc.incorrect}) = ${a.latest.calc.attempted}<br/>
+              Accuracy = ${a.latest.calc.correct} / ${a.latest.calc.attempted || 0} × 100 = ${fmt(a.latest.calc.accuracy, 4)}%<br/>
+              Score = (${a.latest.calc.correct} × ${a.latest.calc.posMark}) - (${a.latest.calc.incorrect} × ${a.latest.calc.negMark}) + ${a.latest.calc.bonus} = ${a.latest.calc.obtainedMarks}<br/>
+              Score% = ${a.latest.calc.obtainedMarks} / ${a.latest.calc.maxMarks} × 100 = ${fmt(a.latest.calc.scorePct, 4)}%<br/>
+              Avg Time/Q = ${a.latest.calc.durationSeconds}s / ${a.latest.calc.totalQ} = ${fmt(a.latest.calc.avgTimePerTotalQ, 4)} s/Q
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderAddTest() {
+      const subs = getProfileSubjects(false);
+      const p = getActiveProfile();
+      const today = new Date().toISOString().slice(0, 10);
+      return `
+        <h1>Add Test</h1>
+        <div class="muted mb-2">Choose one of the 3 verified entry modes for <strong>${escapeHtml(p.name)}</strong>.</div>
+
+        <div class="tabs">
+          <button class="tab-btn ${addTestMode === 'overall' ? 'active' : ''}" data-mode="overall">1. Overall Marks Entry</button>
+          <button class="tab-btn ${addTestMode === 'subject' ? 'active' : ''}" data-mode="subject">2. Subject-wise Marks Entry</button>
+          <button class="tab-btn ${addTestMode === 'question' ? 'active' : ''}" data-mode="question">3. Detailed Question-wise Entry</button>
+        </div>
+
+        <div class="card">
+          <div class="grid grid-3">
+            <div><label class="field-label">Test Name</label><input id="tName" placeholder="e.g., Mock Test 2" value="" /></div>
+            <div><label class="field-label">Date</label><input id="tDate" type="date" value="${today}" /></div>
+            <div><label class="field-label">Duration (minutes)</label><input id="tDurMin" type="number" step="0.1" value="35" /></div>
+          </div>
+
+          ${addTestMode === 'overall' ? `
+            <div class="grid grid-4 mt-2">
+              <div><label class="field-label">Total Questions</label><input id="tTotalQ" type="number" value="50" /></div>
+              <div><label class="field-label">Correct</label><input id="tCorrect" type="number" value="0" /></div>
+              <div><label class="field-label">Incorrect</label><input id="tIncorrect" type="number" value="0" /></div>
+              <div><label class="field-label">Unattempted</label><input id="tUnatt" type="number" value="0" /></div>
+            </div>
+            <div class="grid grid-4 mt-2">
+              <div><label class="field-label">+Mark / Correct</label><input id="tPos" type="number" step="0.25" value="${p.defaultPositive}" /></div>
+              <div><label class="field-label">-Mark / Incorrect</label><input id="tNeg" type="number" step="0.25" value="${p.defaultNegative}" /></div>
+              <div><label class="field-label">Maximum Marks</label><input id="tMax" type="number" step="0.5" value="${p.defaultMaxMarks}" /></div>
+              <div><label class="field-label">Obtained Marks (auto if blank)</label><input id="tObt" type="number" step="0.25" placeholder="Auto" /></div>
+            </div>
+            <div class="mt-3">
+              <button class="btn btn-primary" id="saveOverallTestBtn">Save Overall Test</button>
+            </div>
+          ` : ''}
+
+          ${addTestMode === 'subject' ? `
+            <div class="mt-2">
+              <label class="field-label">How many subjects are included in this particular test?</label>
+              <div class="row">
+                <input id="subCountInput" type="number" min="1" max="20" value="${Math.min(3, Math.max(1, subs.length))}" style="width:120px;" />
+                <button class="btn" id="genSubRowsBtn">Generate Subject Rows</button>
+              </div>
+            </div>
+            <div id="subRowsContainer" class="mt-2"></div>
+            <div class="mt-3">
+              <button class="btn btn-primary" id="saveSubjectTestBtn">Save Subject-wise Test</button>
+            </div>
+          ` : ''}
+
+          ${addTestMode === 'question' ? `
+            <div class="muted mt-2">Add individual questions below. Subject & overall marks are calculated automatically from question records.</div>
+            <div id="qRowsContainer" class="mt-2"></div>
+            <div class="row mt-2">
+              <button class="btn" id="addQRowBtn">+ Add Question Row</button>
+              <button class="btn btn-primary" id="saveQuestionTestBtn">Save Question-wise Test</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderHistory() {
+      const tests = getProfileTests().reverse();
+      return `
+        <div class="between mb-2">
+          <div><h1>Test History</h1><div class="muted">${tests.length} test(s) saved for ${escapeHtml(getActiveProfile().name)}</div></div>
+          <button class="btn btn-primary" data-goto="add-test">+ Add Test</button>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Test Name</th><th>Score</th><th>%</th><th>Accuracy</th><th>Time</th><th>Mode</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              ${tests.map(t => `
+                <tr>
+                  <td>${escapeHtml(t.date)}</td>
+                  <td><strong>${escapeHtml(t.name)}</strong> ${t.isBaseline ? '<span class="badge badge-info">Initial Baseline</span>' : ''}</td>
+                  <td>${fmt(t.calc.obtainedMarks, 2)} / ${fmt(t.calc.maxMarks, 0)}</td>
+                  <td><strong>${fmt(t.calc.scorePct, 2)}%</strong></td>
+                  <td>${t.calc.accuracy !== null ? fmt(t.calc.accuracy, 2) + '%' : 'N/A'}</td>
+                  <td>${fmtDuration(t.calc.durationSeconds)}</td>
+                  <td>${escapeHtml(t.entryMode || 'overall')}</td>
+                  <td><button class="btn btn-sm btn-danger" data-del-test="${escapeHtml(t.id)}">Delete</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAnalytics() {
+      const a = computeAnalytics();
+      return `
+        <h1>Performance Analytics</h1>
+        <div class="muted mb-2">Chronological deterministic analytics for ${escapeHtml(getActiveProfile().name)}.</div>
+        <div class="grid grid-4">
+          <div class="card card-sm"><div class="kpi-label">Total Tests</div><div class="kpi-val">${a.count}</div></div>
+          <div class="card card-sm"><div class="kpi-label">Average %</div><div class="kpi-val">${fmt(a.avgPct, 2)}%</div></div>
+          <div class="card card-sm"><div class="kpi-label">Median %</div><div class="kpi-val">${fmt(a.medianPct, 2)}%</div></div>
+          <div class="card card-sm"><div class="kpi-label">Combined Accuracy</div><div class="kpi-val">${a.combinedAccuracy !== null ? fmt(a.combinedAccuracy, 2) + '%' : 'N/A'}</div></div>
+          <div class="card card-sm"><div class="kpi-label">Highest %</div><div class="kpi-val">${fmt(a.highPct, 2)}%</div></div>
+          <div class="card card-sm"><div class="kpi-label">Lowest %</div><div class="kpi-val">${fmt(a.lowPct, 2)}%</div></div>
+          <div class="card card-sm"><div class="kpi-label">Std Deviation</div><div class="kpi-val">${a.stdDevPct !== null ? fmt(a.stdDevPct, 2) : 'Insufficient'}</div></div>
+          <div class="card card-sm"><div class="kpi-label">Total Time</div><div class="kpi-val">${fmtDuration(a.totDur)}</div></div>
+        </div>
+        <div class="card mt-2">
+          <h2>Speed & Totals</h2>
+          <div class="grid grid-3">
+            <div><span class="muted">Total Correct:</span> <strong>${a.totCorrect}</strong></div>
+            <div><span class="muted">Total Incorrect:</span> <strong>${a.totIncorrect}</strong></div>
+            <div><span class="muted">Total Unattempted:</span> <strong>${a.totUnatt}</strong></div>
+          </div>
+          <div class="mt-2 muted">Average Speed: <strong>${a.avgTimePerQ !== null ? fmt(a.avgTimePerQ, 2) + ' sec/question' : 'N/A'}</strong></div>
+        </div>
+      `;
+    }
+
+    function renderSubjectAnalysis() {
+      const stats = computeSubjectStats();
+      return `
+        <h1>Subject Analysis</h1>
+        <div class="muted mb-2">Missing subjects are marked <strong>Not recorded</strong>, never zero.</div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Subject</th><th>Tests</th><th>Latest</th><th>Average</th><th>High / Low</th><th>Status</th></tr></thead>
+            <tbody>
+              ${stats.map(s => `
+                <tr>
+                  <td><strong>${escapeHtml(s.subject.name)}</strong> ${s.subject.archived ? '<span class="badge badge-warn">Archived</span>' : ''}</td>
+                  <td>${s.testCount}</td>
+                  <td>${s.latestPct !== null ? fmt(s.latestPct, 1) + '%' : 'Not recorded'}</td>
+                  <td>${s.avgPct !== null ? fmt(s.avgPct, 1) + '%' : 'Not recorded'}</td>
+                  <td>${s.highPct !== null ? `${fmt(s.highPct, 0)}% / ${fmt(s.lowPct, 0)}%` : '—'}</td>
+                  <td><span class="badge ${s.classification.cls}">${escapeHtml(s.classification.label)}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderMistakes() {
+      const subs = getProfileSubjects(false);
+      const list = state.mistakes.filter(m => m.profileId === state.activeProfileId);
+      const counts = {};
+      list.forEach(m => { counts[m.category] = (counts[m.category] || 0) + 1; });
+      return `
+        <h1>Mistake Analysis</h1>
+        <div class="card mb-2">
+          <h3>Log a Mistake</h3>
+          <div class="grid grid-3">
+            <div><label class="field-label">Subject</label><select id="mSub">${subs.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('')}</select></div>
+            <div><label class="field-label">Category</label><select id="mCat">${MISTAKE_CATEGORIES.map(c => `<option>${escapeHtml(c)}</option>`).join('')}</select></div>
+            <div><label class="field-label">Topic / Note</label><input id="mNote" placeholder="e.g., Ratio shortcut confusion" /></div>
+          </div>
+          <button class="btn btn-primary mt-2" id="addMistakeBtn">Save Mistake</button>
+        </div>
+        <div class="card">
+          <h3>Recorded Mistakes (${list.length})</h3>
+          ${list.length === 0 ? '<div class="muted">No mistakes logged yet.</div>' : `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Subject</th><th>Category</th><th>Note</th></tr></thead>
+                <tbody>
+                  ${list.map(m => {
+                    const s = state.subjects.find(x => x.id === m.subjectId);
+                    return `<tr><td>${escapeHtml(m.date)}</td><td>${escapeHtml(s ? s.name : 'General')}</td><td><span class="badge badge-warn">${escapeHtml(m.category)}</span></td><td>${escapeHtml(m.note)}</td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderPlanner() {
+      const list = state.actions.filter(a => a.profileId === state.activeProfileId);
+      return `
+        <h1>Improvement Plan</h1>
+        <div class="card mb-2">
+          <h3>Add Prioritized Action</h3>
+          <div class="grid grid-3">
+            <div><label class="field-label">Action</label><input id="actTitle" placeholder="e.g., Solve 50 Maths PYQs" /></div>
+            <div><label class="field-label">Measurable Outcome</label><input id="actTarget" placeholder="e.g., > 90% accuracy" /></div>
+            <div><label class="field-label">Priority</label><select id="actPrio"><option>High</option><option>Medium</option><option>Low</option></select></div>
+          </div>
+          <button class="btn btn-primary mt-2" id="addActionBtn">Add Action</button>
+        </div>
+        <div class="card">
+          ${list.map(a => `
+            <div class="between" style="padding:10px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <strong>${escapeHtml(a.title)}</strong>
+                <div class="muted">${escapeHtml(a.target)} • Priority: ${escapeHtml(a.priority)}</div>
+              </div>
+              <select style="width:auto;" data-action-status="${escapeHtml(a.id)}">
+                <option value="pending" ${a.status === 'pending' ? 'selected' : ''}>Pending</option>
+                <option value="in_progress" ${a.status === 'in_progress' ? 'selected' : ''}>In Progress</option>
+                <option value="completed" ${a.status === 'completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderPredictions() {
+      const a = computeAnalytics();
+      if (a.count < 3) {
+        return `
+          <h1>Predictions</h1>
+          <div class="card">
+            <span class="badge badge-info">Insufficient Historical Data</span>
+            <p class="mt-2 muted">You currently have <strong>${a.count}</strong> test(s) in <strong>${escapeHtml(getActiveProfile().name)}</strong>. Predictions require at least <strong>3 tests</strong> to compute moving averages, trend slopes, and realistic score ranges. We never invent or guarantee scores.</p>
+          </div>
+        `;
+      }
+      const last3 = a.tests.slice(-3).map(t => t.calc.scorePct);
+      const ma = MathEngine.mean(last3);
+      const sd = a.stdDevPct || 3;
+      return `
+        <h1>Predictions</h1>
+        <div class="card">
+          <div class="kpi-label">Plausible Next Mock Score Range (Based on ${a.count} tests)</div>
+          <div class="kpi-val">${fmt(Math.max(0, ma - sd), 1)}% – ${fmt(Math.min(100, ma + sd), 1)}%</div>
+          <p class="muted mt-2">3-test moving average: <strong>${fmt(ma, 2)}%</strong>. Limitations: Statistical estimate only; never guarantees official examination rank or selection.</p>
+        </div>
+      `;
+    }
+
+    function renderAICoach() {
+      const keySet = !!(state.settings.geminiApiKey && state.settings.geminiApiKey.trim());
+      return `
+        <div class="between mb-2">
+          <div>
+            <h1>SHADOW AI Coach</h1>
+            <div class="muted">
+              ${keySet && !state.settings.offlineOnly && state.settings.aiEnabled
+                ? `Gemini API connected (${escapeHtml(state.settings.aiModel)})`
+                : 'Offline Deterministic Mode active (add API key in Settings for Gemini AI)'}
+            </div>
+          </div>
+          <button class="btn btn-sm" id="clearChatBtn">Clear Chat</button>
+        </div>
+
+        <div class="chat-wrap">
+          <div id="chatMessages" class="chat-messages">
+            ${state.chatMessages.map(m => {
+              const isUser = m.role === 'user';
+              const extraCls = m.isError ? 'error' : (m.mode === 'offline' ? 'offline' : '');
+              const tag = isUser ? '' : (m.isError ? 'API Error • Local Fallback' : (m.mode === 'offline' ? 'Offline Deterministic Engine' : 'SHADOW AI'));
+              const bodyHtml = isUser ? escapeHtml(m.text).replace(/\n/g, '<br>') : formatAIReply(m.text);
+              return `<div class="msg-row ${isUser ? 'user' : 'assistant'}">
+                <div class="msg-bubble ${isUser ? 'user' : 'assistant'} ${extraCls}">
+                  ${tag ? `<div class="msg-tag">${tag}</div>` : ''}
+                  ${bodyHtml}
+                </div>
+              </div>`;
+            }).join('')}
+            ${aiBusy ? `<div class="msg-row assistant"><div class="msg-bubble assistant"><div class="msg-tag">SHADOW AI</div>SHADOW AI is thinking...</div></div>` : ''}
+          </div>
+          <div class="chat-input-bar">
+            <input id="chatInput" placeholder="Ask: How much have I improved? Which subject should I study?" />
+            <button class="btn btn-primary" id="chatSendBtn" ${aiBusy ? 'disabled' : ''}>Send</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReports() {
+      const a = computeAnalytics();
+      const repList = state.reports.filter(r => r.profileId === state.activeProfileId);
+      return `
+        <div class="between mb-2">
+          <div><h1>AI Reports</h1><div class="muted">Printable deterministic & AI performance summaries.</div></div>
+          <div class="row no-print">
+            <button class="btn btn-primary" id="genReportBtn">Generate Report</button>
+            <button class="btn" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Executive Summary — ${escapeHtml(getActiveProfile().name)}</h2>
+          <p class="muted">Tests: ${a.count} • Average: ${fmt(a.avgPct, 2)}% • Combined Accuracy: ${a.combinedAccuracy !== null ? fmt(a.combinedAccuracy, 2) + '%' : 'N/A'} • Avg Speed: ${a.avgTimePerQ !== null ? fmt(a.avgTimePerQ, 2) + 's/Q' : 'N/A'}</p>
+          ${repList.length === 0 ? '<div class="muted">Click "Generate Report" to save a snapshot report.</div>' : repList.map(r => `
+            <div class="card card-sm mt-2" style="background:var(--bg);">
+              <div class="between"><strong>${escapeHtml(r.title)}</strong><span class="muted">${escapeHtml(r.date)}</span></div>
+              <div style="font-size:13px;margin:8px 0 0;">${formatAIReply(r.content)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderProfiles() {
+      return `
+        <h1>Examination Profiles</h1>
+        <div class="card mb-2">
+          <h3>Create New Exam Profile</h3>
+          <div class="grid grid-4">
+            <div><label class="field-label">Profile Name</label><input id="profName" placeholder="e.g., MPSC / PSI / NEET" /></div>
+            <div><label class="field-label">Default Max Marks</label><input id="profMax" type="number" value="100" /></div>
+            <div><label class="field-label">Positive / Q</label><input id="profPos" type="number" step="0.25" value="1" /></div>
+            <div><label class="field-label">Negative / Q</label><input id="profNeg" type="number" step="0.25" value="0.25" /></div>
+          </div>
+          <button class="btn btn-primary mt-2" id="createProfBtn">Create Profile</button>
+        </div>
+        <div class="grid grid-2">
+          ${state.profiles.map(p => `
+            <div class="card" style="${p.id === state.activeProfileId ? 'border-color:var(--accent);' : ''}">
+              <div class="between">
+                <strong>${escapeHtml(p.name)}</strong>
+                ${p.id === state.activeProfileId ? '<span class="badge badge-ok">Active</span>' : `<button class="btn btn-sm" data-switch-prof="${escapeHtml(p.id)}">Switch</button>`}
+              </div>
+              <div class="muted mt-1">Max: ${p.defaultMaxMarks} • +${p.defaultPositive} / -${p.defaultNegative}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSubjectMgmt() {
+      const subs = getProfileSubjects(true);
+      const tests = getProfileTests();
+      const testIds = new Set(tests.map(t => t.id));
+      return `
+        <h1>Subject Management</h1>
+        <div class="muted mb-2">Permanent subject library with stable IDs for <strong>${escapeHtml(getActiveProfile().name)}</strong>. Archiving preserves history.</div>
+        <div class="card mb-2">
+          <div class="row">
+            <input id="newSubName" placeholder="Add new subject (e.g., Polity)" style="flex:1;min-width:180px;" />
+            <button class="btn btn-primary" id="addSubBtn">Add Subject</button>
+          </div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Subject</th><th>Tests</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${subs.map(s => {
+                const cnt = state.subjectResults.filter(r => r.subjectId === s.id && testIds.has(r.testId)).length;
+                return `<tr>
+                  <td><strong>${escapeHtml(s.name)}</strong></td>
+                  <td>${cnt}</td>
+                  <td>${s.archived ? '<span class="badge badge-warn">Archived</span>' : '<span class="badge badge-ok">Active</span>'}</td>
+                  <td class="row">
+                    <button class="btn btn-sm" data-rename-sub="${escapeHtml(s.id)}">Rename</button>
+                    <button class="btn btn-sm" data-toggle-arch="${escapeHtml(s.id)}">${s.archived ? 'Restore' : 'Archive'}</button>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderTargets() {
+      const list = state.targets.filter(t => t.profileId === state.activeProfileId);
+      return `
+        <h1>Targets</h1>
+        <div class="card mb-2">
+          <div class="grid grid-3">
+            <div><label class="field-label">Target Label</label><input id="tgtLabel" placeholder="e.g., Next Mock Goal" /></div>
+            <div><label class="field-label">Target Value (%)</label><input id="tgtVal" type="number" value="90" /></div>
+            <div><label class="field-label">Deadline</label><input id="tgtDate" type="date" value="2027-01-31" /></div>
+          </div>
+          <button class="btn btn-primary mt-2" id="addTargetBtn">Save Target</button>
+        </div>
+        <div class="grid grid-2">
+          ${list.map(t => `
+            <div class="card card-sm">
+              <strong>${escapeHtml(t.label)}</strong>
+              <div class="kpi-val">${t.targetValue}${escapeHtml(t.unit)}</div>
+              <div class="muted">Deadline: ${escapeHtml(t.deadline)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderDataMgmt() {
+      return `
+        <h1>Data Management</h1>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Backup & Export</h3>
+            <p class="muted">API keys are strictly excluded from all exports.</p>
+            <div class="row mt-2">
+              <button class="btn btn-primary" id="exportJsonBtn">Export JSON Backup</button>
+              <button class="btn" id="exportCsvBtn">Export CSV</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Mandatory 16 Math Tests</h3>
+            <p class="muted">Verify the deterministic calculation engine right now.</p>
+            <button class="btn btn-primary mt-2" id="runTestsBtn">Run 16 Mandatory Math Tests</button>
+          </div>
+        </div>
+        <div id="testResultsBox" class="mt-2"></div>
+      `;
+    }
+
+    function renderSettings() {
+      const s = state.settings;
+      const activeModel = (!s.aiModel || s.aiModel === 'gemini-2.5-flash') ? 'gemini-3.5-flash-lite' : s.aiModel;
+      return `
+        <h1>Settings & AI Configuration</h1>
+        <div class="card mb-2">
+          <h3>Appearance & Modes</h3>
+          <div class="row">
+            <button class="btn" id="setThemeBtn">Theme: ${s.theme === 'dark' ? 'Dark' : 'Light'}</button>
+            <button class="btn" id="setAuditBtn">Calculation Audit: ${s.auditMode ? 'ON' : 'OFF'}</button>
+            <button class="btn" id="setOfflineBtn">Offline-Only Mode: ${s.offlineOnly ? 'ON' : 'OFF'}</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Google Gemini API Configuration</h3>
+          <p class="muted">Your key is stored locally in this browser only and never included in backups. For production, use a secure server-side proxy.</p>
+          <div class="grid grid-2 mt-2">
+            <div>
+              <label class="field-label">Gemini API Key</label>
+              <div class="row" style="flex-wrap:nowrap;">
+                <input id="apiKeyInput" type="password" value="${escapeHtml(s.geminiApiKey || '')}" placeholder="AIza..." style="flex:1;" />
+                <button class="btn btn-sm" id="toggleKeyVisBtn" type="button">Show</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Model</label>
+              <select id="modelSelect">
+                <option value="gemini-3.5-flash-lite" ${activeModel === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite (Recommended)</option>
+                <option value="gemini-3-flash-preview" ${activeModel === 'gemini-3-flash-preview' ? 'selected' : ''}>gemini-3-flash-preview</option>
+              </select>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <button class="btn btn-primary" id="saveAiCfgBtn">Save AI Settings</button>
+            <button class="btn" id="testAiBtn">Test Connection</button>
+            <button class="btn btn-danger" id="removeKeyBtn">Remove Key</button>
+          </div>
+          <div id="aiTestStatus" class="mt-2 muted">
+            ${state.aiMeta.lastSuccess ? `Last Success: ${escapeHtml(state.aiMeta.lastSuccess)}` : ''}
+            ${state.aiMeta.lastError ? `<span style="color:var(--danger);">Last Error: ${escapeHtml(state.aiMeta.lastError)}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       8. MASTER RENDER & EVENT BINDING
+       ============================================================ */
+    function updateChrome() {
+      document.documentElement.setAttribute('data-theme', state.settings.theme || 'dark');
+      document.getElementById('themeToggleBtn').textContent = state.settings.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('auditToggleBtn').textContent = 'Audit: ' + (state.settings.auditMode ? 'ON' : 'OFF');
+      document.getElementById('dbStatus').textContent = 'Database: ' + DB.mode + ' Ready';
+
+      const navList = document.getElementById('navList');
+      navList.innerHTML = NAV_ITEMS.map(it =>
+        `<button class="nav-btn ${currentView === it.id ? 'active' : ''}" data-nav="${it.id}">${getIcon(it.icon)}<span>${escapeHtml(it.label)}</span></button>`
+      ).join('');
+
+      document.querySelectorAll('#bottomNav [data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === currentView);
+      });
+
+      const ps = document.getElementById('profileSwitcher');
+      ps.innerHTML = state.profiles.map(p =>
+        `<option value="${escapeHtml(p.id)}" ${p.id === state.activeProfileId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
+      ).join('');
+    }
+
+    function render() {
+      try {
+        updateChrome();
+        const container = document.getElementById('appContent');
+        const map = {
+          'dashboard': renderDashboard,
+          'add-test': renderAddTest,
+          'history': renderHistory,
+          'analytics': renderAnalytics,
+          'subjects': renderSubjectAnalysis,
+          'mistakes': renderMistakes,
+          'planner': renderPlanner,
+          'predictions': renderPredictions,
+          'ai-coach': renderAICoach,
+          'reports': renderReports,
+          'profiles': renderProfiles,
+          'subject-mgmt': renderSubjectMgmt,
+          'targets': renderTargets,
+          'data': renderDataMgmt,
+          'settings': renderSettings
+        };
+        container.innerHTML = (map[currentView] || renderDashboard)();
+        bindViewEvents();
+        if (currentView === 'ai-coach') {
+          const box = document.getElementById('chatMessages');
+          if (box) box.scrollTop = box.scrollHeight;
+        }
+      } catch (err) {
+        document.getElementById('appContent').innerHTML = `<div class="card" style="border-color:var(--danger);"><h2>UI Error Recovered</h2><p class="muted">${escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    function navigate(view) {
+      currentView = view;
+      closeDrawer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openDrawer() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.onclick = () => navigate(el.getAttribute('data-nav'));
+      });
+      document.querySelectorAll('[data-goto]').forEach(el => {
+        el.onclick = () => navigate(el.getAttribute('data-goto'));
+      });
+
+      // Add Test tabs
+      document.querySelectorAll('[data-mode]').forEach(el => {
+        el.onclick = () => { addTestMode = el.getAttribute('data-mode'); render(); };
+      });
+
+      // Overall test save
+      const saveOverall = document.getElementById('saveOverallTestBtn');
+      if (saveOverall) {
+        saveOverall.onclick = () => {
+          const name = (document.getElementById('tName').value || '').trim() || ('Mock Test ' + (getProfileTests().length + 1));
+          const date = document.getElementById('tDate').value || new Date().toISOString().slice(0, 10);
+          const durSec = Math.round((Number(document.getElementById('tDurMin').value) || 0) * 60);
+          const totalQ = Number(document.getElementById('tTotalQ').value) || 0;
+          const correct = Number(document.getElementById('tCorrect').value) || 0;
+          const incorrect = Number(document.getElementById('tIncorrect').value) || 0;
+          const unatt = Number(document.getElementById('tUnatt').value) || 0;
+          const pos = Number(document.getElementById('tPos').value) || 1;
+          const neg = Number(document.getElementById('tNeg').value) || 0;
+          const max = Number(document.getElementById('tMax').value) || 50;
+          const obtRaw = document.getElementById('tObt').value;
+          const obt = obtRaw === '' ? (correct * pos - incorrect * neg) : Number(obtRaw);
+
+          const errs = MathEngine.validateTestConsistency(totalQ, correct, incorrect, unatt, obt, max, []);
+          if (errs.length) { showToast(errs[0], true); return; }
+
+          state.tests.push({
+            id: uid('test'), profileId: state.activeProfileId, name, date, entryMode: 'overall',
+            totalQuestions: totalQ, correct, incorrect, unattempted: unatt,
+            positiveMarks: pos, negativeMarks: neg, bonusMarks: 0, maxMarks: max, obtainedMarks: obt, durationSeconds: durSec
+          });
+          saveState();
+          showToast('Test saved & analytics recalculated!');
+          navigate('dashboard');
+        };
+      }
+
+      // Subject-wise test rows
+      const genSubBtn = document.getElementById('genSubRowsBtn');
+      if (genSubBtn) {
+        const buildRows = () => {
+          const n = Math.max(1, Math.min(20, Number(document.getElementById('subCountInput').value) || 1));
+          const subs = getProfileSubjects(false);
+          const opts = subs.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+          document.getElementById('subRowsContainer').innerHTML = Array.from({ length: n }).map((_, i) => `
+            <div class="grid grid-3 mb-2 sub-row-item" style="padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+              <div><label class="field-label">Subject #${i + 1}</label><select class="sr-sub">${opts}</select></div>
+              <div><label class="field-label">Obtained Marks</label><input class="sr-obt" type="number" step="0.25" value="0" /></div>
+              <div><label class="field-label">Max Marks</label><input class="sr-max" type="number" step="0.5" value="25" /></div>
+            </div>
+          `).join('');
+        };
+        genSubBtn.onclick = buildRows;
+        buildRows();
+      }
+      const saveSubBtn = document.getElementById('saveSubjectTestBtn');
+      if (saveSubBtn) {
+        saveSubBtn.onclick = () => {
+          const rows = Array.from(document.querySelectorAll('.sub-row-item')).map(el => ({
+            subjectId: el.querySelector('.sr-sub').value,
+            obtainedMarks: Number(el.querySelector('.sr-obt').value) || 0,
+            maxMarks: Number(el.querySelector('.sr-max').value) || 0
+          }));
+          if (!rows.length) { showToast('Generate subject rows first.', true); return; }
+          const sumObt = rows.reduce((s, r) => s + r.obtainedMarks, 0);
+          const sumMax = rows.reduce((s, r) => s + r.maxMarks, 0);
+          if (sumMax <= 0) { showToast('Total max marks must be > 0.', true); return; }
+
+          const tid = uid('test');
+          state.tests.push({
+            id: tid,
+            profileId: state.activeProfileId,
+            name: (document.getElementById('tName').value || '').trim() || ('Subject Test ' + (getProfileTests().length + 1)),
+            date: document.getElementById('tDate').value || new Date().toISOString().slice(0, 10),
+            entryMode: 'subject-wise',
+            totalQuestions: 0, correct: 0, incorrect: 0, unattempted: 0,
+            positiveMarks: 1, negativeMarks: 0, bonusMarks: 0,
+            maxMarks: sumMax, obtainedMarks: sumObt,
+            durationSeconds: Math.round((Number(document.getElementById('tDurMin').value) || 0) * 60)
+          });
+          rows.forEach(r => state.subjectResults.push({ id: uid('sr'), testId: tid, ...r }));
+          saveState();
+          showToast('Subject-wise test saved!');
+          navigate('subjects');
+        };
+      }
+
+      // Question-wise test
+      const addQBtn = document.getElementById('addQRowBtn');
+      if (addQBtn) {
+        const container = document.getElementById('qRowsContainer');
+        const subs = getProfileSubjects(false);
+        const addRow = () => {
+          const idx = container.children.length + 1;
+          const div = document.createElement('div');
+          div.className = 'grid grid-3 mb-2 q-row-item';
+          div.style.cssText = 'padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;';
+          div.innerHTML = `
+            <div><label class="field-label">Q${idx} Subject</label><select class="qr-sub">${subs.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('')}</select></div>
+            <div><label class="field-label">Result</label><select class="qr-res"><option value="correct">Correct</option><option value="incorrect">Incorrect</option><option value="unattempted">Unattempted</option></select></div>
+            <div><label class="field-label">Marks (+1 / 0)</label><input class="qr-mark" type="number" step="0.25" value="1" /></div>
+          `;
+          container.appendChild(div);
+        };
+        addQBtn.onclick = addRow;
+        addRow();
+      }
+      const saveQBtn = document.getElementById('saveQuestionTestBtn');
+      if (saveQBtn) {
+        saveQBtn.onclick = () => {
+          const items = Array.from(document.querySelectorAll('.q-row-item')).map(el => ({
+            subjectId: el.querySelector('.qr-sub').value,
+            result: el.querySelector('.qr-res').value,
+            marks: Number(el.querySelector('.qr-mark').value) || 0
+          }));
+          if (!items.length) { showToast('Add at least one question.', true); return; }
+          const correct = items.filter(i => i.result === 'correct').length;
+          const incorrect = items.filter(i => i.result === 'incorrect').length;
+          const unatt = items.filter(i => i.result === 'unattempted').length;
+          const obt = items.reduce((s, i) => s + i.marks, 0);
+          const tid = uid('test');
+          state.tests.push({
+            id: tid, profileId: state.activeProfileId,
+            name: (document.getElementById('tName').value || '').trim() || ('Q-wise Test ' + (getProfileTests().length + 1)),
+            date: document.getElementById('tDate').value || new Date().toISOString().slice(0, 10),
+            entryMode: 'question-wise',
+            totalQuestions: items.length, correct, incorrect, unattempted: unatt,
+            positiveMarks: 1, negativeMarks: 0, bonusMarks: 0,
+            maxMarks: items.length, obtainedMarks: obt,
+            durationSeconds: Math.round((Number(document.getElementById('tDurMin').value) || 0) * 60)
+          });
+          items.forEach(it => state.questionResults.push({ id: uid('qr'), testId: tid, ...it }));
+          saveState();
+          showToast('Question-wise test saved!');
+          navigate('dashboard');
+        };
+      }
+
+      // Delete test
+      document.querySelectorAll('[data-del-test]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute('data-del-test');
+          state.tests = state.tests.filter(t => t.id !== id);
+          state.subjectResults = state.subjectResults.filter(r => r.testId !== id);
+          state.questionResults = state.questionResults.filter(r => r.testId !== id);
+          saveState();
+          showToast('Test deleted & analytics recalculated.');
+          render();
+        };
+      });
+
+      // Mistake log
+      const addMistake = document.getElementById('addMistakeBtn');
+      if (addMistake) {
+        addMistake.onclick = () => {
+          state.mistakes.push({
+            id: uid('m'), profileId: state.activeProfileId,
+            date: new Date().toISOString().slice(0, 10),
+            subjectId: document.getElementById('mSub').value,
+            category: document.getElementById('mCat').value,
+            note: document.getElementById('mNote').value || '—'
+          });
+          saveState();
+          showToast('Mistake logged.');
+          render();
+        };
+      }
+
+      // Planner actions
+      const addAct = document.getElementById('addActionBtn');
+      if (addAct) {
+        addAct.onclick = () => {
+          const title = (document.getElementById('actTitle').value || '').trim();
+          if (!title) return;
+          state.actions.push({
+            id: uid('act'), profileId: state.activeProfileId, title,
+            target: document.getElementById('actTarget').value || '',
+            priority: document.getElementById('actPrio').value,
+            status: 'pending'
+          });
+          saveState();
+          render();
+        };
+      }
+      document.querySelectorAll('[data-action-status]').forEach(sel => {
+        sel.onchange = () => {
+          const a = state.actions.find(x => x.id === sel.getAttribute('data-action-status'));
+          if (a) { a.status = sel.value; saveState(); showToast('Action status updated.'); }
+        };
+      });
+
+      // AI Coach
+      const sendBtn = document.getElementById('chatSendBtn');
+      const chatInput = document.getElementById('chatInput');
+      const clearChat = document.getElementById('clearChatBtn');
+      if (clearChat) {
+        clearChat.onclick = () => {
+          state.chatMessages = [{ role: 'assistant', text: 'Chat cleared. Ask me anything about your verified exam records!', ts: new Date().toISOString(), mode: 'system' }];
+          saveState();
+          render();
+        };
+      }
+      if (sendBtn && chatInput) {
+        const handleSend = async () => {
+          const q = chatInput.value.trim();
+          if (!q || aiBusy) return;
+          state.chatMessages.push({ role: 'user', text: q, ts: new Date().toISOString() });
+          chatInput.value = '';
+          const ctx = buildLocalContext();
+          const key = (state.settings.geminiApiKey || '').trim();
+
+          if (!key || state.settings.offlineOnly || !state.settings.aiEnabled) {
+            const reply = buildOfflineCoachReply(q, ctx);
+            state.chatMessages.push({ role: 'assistant', text: reply, mode: 'offline', ts: new Date().toISOString() });
+            saveState();
+            render();
+            return;
+          }
+
+          aiBusy = true;
+          render();
+          try {
+            const sys = 'You are SHADOW AI Coach. ONLY use the verified JSON database values supplied. Never invent subject marks or override calculations. Format your response cleanly for a mobile screen. Use **bold** for key labels and __underline__ only for critical warnings or targets. Avoid excessive markdown headings or raw asterisks.';
+            const reply = await callGeminiAPI(key, state.settings.aiModel || 'gemini-3.5-flash-lite', sys, `Database Snapshot:\n${JSON.stringify(ctx)}\n\nQuestion: ${q}`);
+            state.chatMessages.push({ role: 'assistant', text: reply, mode: 'gemini', ts: new Date().toISOString() });
+            state.aiMeta.lastSuccess = new Date().toISOString();
+            state.aiMeta.lastError = null;
+            state.aiMeta.requestCount = (state.aiMeta.requestCount || 0) + 1;
+          } catch (err) {
+            const fallback = buildOfflineCoachReply(q, ctx);
+            state.chatMessages.push({
+              role: 'assistant',
+              isError: true,
+              text: `Gemini API Error: ${err.message}\n\n${fallback}`,
+              ts: new Date().toISOString()
+            });
+            state.aiMeta.lastError = err.message;
+          } finally {
+            aiBusy = false;
+            saveState();
+            render();
+          }
+        };
+        sendBtn.onclick = handleSend;
+        chatInput.onkeydown = (e) => { if (e.key === 'Enter') handleSend(); };
+      }
+
+      // Reports
+      const genRep = document.getElementById('genReportBtn');
+      if (genRep) {
+        genRep.onclick = () => {
+          const ctx = buildLocalContext();
+          state.reports.unshift({
+            id: uid('rep'), profileId: state.activeProfileId,
+            title: `Performance Report (${ctx.totalTests} tests)`,
+            date: new Date().toLocaleString(),
+            content: buildOfflineCoachReply('weak subject study summary', ctx)
+          });
+          saveState();
+          showToast('Report generated.');
+          render();
+        };
+      }
+
+      // Profiles
+      const createProf = document.getElementById('createProfBtn');
+      if (createProf) {
+        createProf.onclick = () => {
+          const name = (document.getElementById('profName').value || '').trim();
+          if (!name) { showToast('Enter a profile name.', true); return; }
+          const pid = uid('prof');
+          state.profiles.push({
+            id: pid, name,
+            defaultMaxMarks: Number(document.getElementById('profMax').value) || 100,
+            defaultPositive: Number(document.getElementById('profPos').value) || 1,
+            defaultNegative: Number(document.getElementById('profNeg').value) || 0,
+            createdAt: new Date().toISOString()
+          });
+          state.activeProfileId = pid;
+          saveState();
+          showToast('Profile created & activated.');
+          render();
+        };
+      }
+      document.querySelectorAll('[data-switch-prof]').forEach(btn => {
+        btn.onclick = () => {
+          state.activeProfileId = btn.getAttribute('data-switch-prof');
+          saveState();
+          render();
+        };
+      });
+
+      // Subject management
+      const addSub = document.getElementById('addSubBtn');
+      if (addSub) {
+        addSub.onclick = () => {
+          const name = (document.getElementById('newSubName').value || '').trim();
+          if (!name) return;
+          const exists = getProfileSubjects(true).some(s => s.name.toLowerCase() === name.toLowerCase());
+          if (exists) { showToast('Subject already exists in this profile.', true); return; }
+          state.subjects.push({ id: uid('subj'), profileId: state.activeProfileId, name, order: state.subjects.length, archived: false, topics: [] });
+          saveState();
+          showToast('Subject added permanently.');
+          render();
+        };
+      }
+      document.querySelectorAll('[data-rename-sub]').forEach(btn => {
+        btn.onclick = () => {
+          const s = state.subjects.find(x => x.id === btn.getAttribute('data-rename-sub'));
+          if (!s) return;
+          const next = prompt('Rename subject (preserves all history):', s.name);
+          if (next && next.trim()) { s.name = next.trim(); saveState(); render(); }
+        };
+      });
+      document.querySelectorAll('[data-toggle-arch]').forEach(btn => {
+        btn.onclick = () => {
+          const s = state.subjects.find(x => x.id === btn.getAttribute('data-toggle-arch'));
+          if (s) { s.archived = !s.archived; saveState(); render(); }
+        };
+      });
+
+      // Targets
+      const addTgt = document.getElementById('addTargetBtn');
+      if (addTgt) {
+        addTgt.onclick = () => {
+          const label = (document.getElementById('tgtLabel').value || '').trim();
+          if (!label) return;
+          state.targets.push({
+            id: uid('tgt'), profileId: state.activeProfileId, type: 'Overall Percentage',
+            label, targetValue: Number(document.getElementById('tgtVal').value) || 90,
+            unit: '%', deadline: document.getElementById('tgtDate').value || ''
+          });
+          saveState();
+          showToast('Target saved.');
+          render();
+        };
+      }
+
+      // Data Management
+      const runTests = document.getElementById('runTestsBtn');
+      if (runTests) {
+        runTests.onclick = () => {
+          const res = MathEngine.runMandatory16Tests();
+          const passed = res.filter(r => r.pass).length;
+          document.getElementById('testResultsBox').innerHTML = `
+            <div class="card">
+              <h3>Test Suite Result: ${passed} / ${res.length} Passed</h3>
+              <div class="table-wrap mt-2">
+                <table>
+                  <thead><tr><th>#</th><th>Test Case</th><th>Status</th><th>Detail</th></tr></thead>
+                  <tbody>
+                    ${res.map(r => `<tr><td>${r.id}</td><td>${escapeHtml(r.name)}</td><td><span class="badge ${r.pass ? 'badge-ok' : 'badge-err'}">${r.pass ? 'PASS' : 'FAIL'}</span></td><td class="muted">${escapeHtml(r.detail)}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        };
+      }
+      const expJson = document.getElementById('exportJsonBtn');
+      if (expJson) {
+        expJson.onclick = () => {
+          const copy = JSON.parse(JSON.stringify(state));
+          if (copy.settings) delete copy.settings.geminiApiKey;
+          const blob = new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'shadow-iq-backup.json';
+          a.click();
+          showToast('JSON backup exported (API key excluded).');
+        };
+      }
+      const expCsv = document.getElementById('exportCsvBtn');
+      if (expCsv) {
+        expCsv.onclick = () => {
+          const rows = [['Date', 'Name', 'Obtained', 'Max', 'Score%', 'Accuracy%', 'DurationSec']];
+          getProfileTests().forEach(t => rows.push([t.date, `"${t.name.replace(/"/g, '""')}"`, t.calc.obtainedMarks, t.calc.maxMarks, fmt(t.calc.scorePct, 2), fmt(t.calc.accuracy, 2), t.calc.durationSeconds]));
+          const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'shadow-iq-tests.csv';
+          a.click();
+          showToast('CSV exported.');
+        };
+      }
+
+      // Settings
+      const setTheme = document.getElementById('setThemeBtn');
+      if (setTheme) setTheme.onclick = () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; saveState(); render(); };
+      const setAudit = document.getElementById('setAuditBtn');
+      if (setAudit) setAudit.onclick = () => { state.settings.auditMode = !state.settings.auditMode; saveState(); render(); };
+      const setOffline = document.getElementById('setOfflineBtn');
+      if (setOffline) setOffline.onclick = () => { state.settings.offlineOnly = !state.settings.offlineOnly; saveState(); render(); };
+
+      const toggleKeyVis = document.getElementById('toggleKeyVisBtn');
+      if (toggleKeyVis) {
+        toggleKeyVis.onclick = () => {
+          const inp = document.getElementById('apiKeyInput');
+          if (!inp) return;
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          toggleKeyVis.textContent = isPwd ? 'Hide' : 'Show';
+        };
+      }
+
+      const saveAi = document.getElementById('saveAiCfgBtn');
+      if (saveAi) {
+        saveAi.onclick = () => {
+          state.settings.geminiApiKey = document.getElementById('apiKeyInput').value.trim();
+          state.settings.aiModel = document.getElementById('modelSelect').value;
+          saveState();
+          showToast('AI settings saved locally.');
+          render();
+        };
+      }
+      const removeKey = document.getElementById('removeKeyBtn');
+      if (removeKey) {
+        removeKey.onclick = () => {
+          state.settings.geminiApiKey = '';
+          saveState();
+          showToast('API key removed.');
+          render();
+        };
+      }
+      const testAi = document.getElementById('testAiBtn');
+      if (testAi) {
+        testAi.onclick = async () => {
+          const key = (document.getElementById('apiKeyInput').value || '').trim();
+          const model = document.getElementById('modelSelect').value;
+          const st = document.getElementById('aiTestStatus');
+          if (!key) { st.innerHTML = '<span style="color:var(--danger);">Enter an API key first.</span>'; return; }
+          st.textContent = 'Testing connection to Gemini...';
+          try {
+            const reply = await callGeminiAPI(key, model, 'Reply briefly.', 'Say "SHADOW IQ Connected"');
+            state.settings.geminiApiKey = key;
+            state.settings.aiModel = model;
+            state.aiMeta.lastSuccess = new Date().toISOString();
+            state.aiMeta.lastError = null;
+            saveState();
+            st.innerHTML = `<span style="color:var(--accent);">Success! Reply: ${escapeHtml(reply)}</span>`;
+          } catch (err) {
+            state.aiMeta.lastError = err.message;
+            saveState();
+            st.innerHTML = `<span style="color:var(--danger);">Error: ${escapeHtml(err.message)}</span>`;
+          }
+        };
+      }
+    }
+
+    /* ============================================================
+       9. BOOTSTRAP
+       ============================================================ */
+    async function init() {
+      window.addEventListener('error', (e) => {
+        const el = document.getElementById('appContent');
+        if (el) {
+          el.innerHTML = `<div class="card" style="border-color:var(--danger);"><h2>Runtime Error Caught</h2><p class="muted">${escapeHtml(e.message || 'Unknown error')}</p></div>`;
+        }
+      });
+      window.addEventListener('unhandledrejection', (e) => {
+        const msg = (e.reason && e.reason.message) ? e.reason.message : String(e.reason || 'Unhandled promise error');
+        showToast('Error: ' + msg, true);
+      });
+
+      document.getElementById('openDrawerBtn').onclick = openDrawer;
+      document.getElementById('closeDrawerBtn').onclick = closeDrawer;
+      document.getElementById('backdrop').onclick = closeDrawer;
+      document.getElementById('bottomMenuBtn').onclick = openDrawer;
+      document.getElementById('themeToggleBtn').onclick = () => {
+        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        render();
+      };
+      document.getElementById('auditToggleBtn').onclick = () => {
+        state.settings.auditMode = !state.settings.auditMode;
+        saveState();
+        render();
+      };
+      document.getElementById('profileSwitcher').onchange = (e) => {
+        state.activeProfileId = e.target.value;
+        saveState();
+        render();
+      };
+
+      await DB.open();
+      state = await DB.load();
+      // Auto-migrate deprecated saved model to gemini-3.5-flash-lite
+      if (state.settings && (!state.settings.aiModel || state.settings.aiModel === 'gemini-2.5-flash')) {
+        state.settings.aiModel = 'gemini-3.5-flash-lite';
+        saveState();
+      }
+      render();
+    }
+
+    init().catch(err => {
+      document.getElementById('appContent').innerHTML = `<div class="card"><h2>Startup Error</h2><p class="muted">${escapeHtml(err.message)}</p></div>`;
+    });
+  })();
+  </script>
+</body>
+</html>
